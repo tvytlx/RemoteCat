@@ -46,8 +46,8 @@
 1. **Start RemoteCat on your Mac.** Your Mac becomes your personal hub. Projects, sessions, and keys stay on it.
 2. **Sign in to your AI tools.** In RemoteCat's Settings, sign in to Codex, Claude Code, or Antigravity, or to all three. RemoteCat uses your own subscriptions or API keys.
 3. **Pair your iPhone or iPad.** Install RemoteCat from the App Store and scan the QR code on your Mac (**Pair iPhone**).
-   - **Same Wi-Fi or Tailscale:** your phone connects to your Mac directly. This is **free** and needs no account.
-   - **5G or any other network:** sign in to the same RemoteCat Account on both devices to use the encrypted **Cloud Relay**. This part is **Pro**.
+   - **Direct connection** is **free** and needs no RemoteCat Account. Use the same Wi-Fi, or connect through Tailscale even when you're away from home.
+   - **Encrypted Cloud Relay** requires **Pro** and the same RemoteCat Account on both devices. Using Wi-Fi or 5G alone doesn't determine whether you need Pro.
 
 The [setup guide](https://remotecat.app/docs?utm_source=github&utm_medium=referral&utm_campaign=remotecat_repo) walks through each step.
 
@@ -61,7 +61,7 @@ The [setup guide](https://remotecat.app/docs?utm_source=github&utm_medium=referr
 - **Approve Claude Code and Codex requests from your iPhone.** When an agent waits for permission, its chat shows an orange raised hand. Read the summary and tap **Allow** or **Decline**. Your answer clears the card on both devices.
   - Works for local projects created in RemoteCat on your Mac with **Approvals** set to **Ask Before Approval**. The default, Full Auto, shows no cards.
   - Your Mac must stay on, awake, and online.
-  - Free over Wi-Fi or Tailscale; away from home it needs Cloud Relay (Pro).
+  - Approve for free on the same Wi-Fi or through Tailscale, even away from home. Direct approvals need no RemoteCat Account. Only approvals sent through Cloud Relay require Pro.
 - **Let an AI agent use your Mac (Computer Use).** Ask the agent to open apps, click through the UI, or check a build. You watch every step live. With **Ask Before Approval**, every click or keystroke waits for your Approve / Decline on Mac or iPhone.
 - **Use the AI plans you already pay for.** RemoteCat runs the official Codex, Claude Code, and Antigravity CLIs on your Mac. It adds no token markup and needs no third-party API keys. You can see how much of your 5-hour and 7-day quota is left, including in a Home Screen widget.
 - **Build a team of AI agents.** Coordinator Bots are AI teammates with a lasting role. They split work across parallel workers, choose a model for each task, run on a schedule (Routines), and report back.
@@ -85,8 +85,8 @@ RemoteCat is free to download on Mac, iPhone, and iPad. Pro is a **one-time purc
 | | **Free** | **Pro** |
 |---|---|---|
 | Local Mac projects | 1 AI CLI (Codex, Claude Code, *or* Antigravity) | Codex, Claude Code **and** Antigravity side by side, multiple accounts, Home Screen quota widget |
-| iPhone / iPad connection | **Direct over the same Wi-Fi or Tailscale.** No RemoteCat Account needed | Adds the encrypted **Cloud Relay** for 5G and any network |
-| Approve Claude Code / Codex requests on iPhone | ✓ over Wi-Fi or Tailscale | ✓ also away from home, through Cloud Relay |
+| iPhone / iPad connection | Direct on the same Wi-Fi or via Tailscale, even away from home. No RemoteCat Account needed | Adds encrypted **Cloud Relay** with a RemoteCat Account |
+| Approve Claude Code / Codex requests on iPhone | ✓ Direct on the same Wi-Fi or via Tailscale, including away from home | ✓ Also through Cloud Relay |
 | See and control your Mac screen | ✓ on local Wi-Fi | ✓ also through Cloud Relay |
 | File transfer between iPhone, iPad, and Mac | Up to 2 GB, direct over Wi-Fi or Tailscale | Adds up to 500 MB over 5G (encrypted cloud delivery) |
 | Local `0600` Mac Vault | ✓ | ✓ |
