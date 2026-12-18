@@ -19,6 +19,10 @@
   <b>Free to download</b> · Free tier + one-time Pro upgrade · macOS 13.5+ · iOS / iPadOS 17+
 </p>
 
+<p align="center">
+  <b>New to RemoteCat?</b> Follow the <a href="https://remotecat.app/docs?utm_source=github&utm_medium=referral&utm_campaign=remotecat_repo"><b>setup guide</b></a>. It takes you from installing the Mac app to approving your first task on iPhone.
+</p>
+
 > [!NOTE]
 > This is the **official release repository for RemoteCat**, made by Yez, LLC. RemoteCat is **closed-source**. This repo holds the signed, notarized macOS builds and the auto-update feed. It does not contain source code.
 
@@ -32,15 +36,20 @@
 |---|---|---|
 | **macOS** 13.5+ (Apple silicon & Intel) | **[Latest release →](https://github.com/tvytlx/chord-releases/releases/latest)** | Download `RemoteCat-x.y.z.dmg` from **Assets** |
 | **iPhone & iPad** (iOS / iPadOS 17+) | **[App Store →](https://apps.apple.com/app/apple-store/id6843275921?pt=125715166&ct=github_repo&mt=8)** | Free download. Pairs with RemoteCat on your Mac |
-| Everything else | **[remotecat.app →](https://remotecat.app/?utm_source=github&utm_medium=referral&utm_campaign=remotecat_repo)** | Docs, pricing, changelog, support |
+| First-time setup | **[Setup guide →](https://remotecat.app/docs?utm_source=github&utm_medium=referral&utm_campaign=remotecat_repo)** | Install, sign in to your AI tools, pair your iPhone, approve requests |
+| Everything else | **[remotecat.app →](https://remotecat.app/?utm_source=github&utm_medium=referral&utm_campaign=remotecat_repo)** | Pricing, changelog, support |
 
 **Install on Mac:** open the `.dmg` and drag **RemoteCat** into **Applications**. The app is signed and notarized by Apple. After that it updates itself.
 
 ## How it works
 
 1. **Start RemoteCat on your Mac.** Your Mac becomes your personal hub. Projects, sessions, and keys stay on it.
-2. **Connect your AI tools.** RemoteCat finds your installed Codex, Claude Code, and Antigravity CLIs and uses your own sign-ins. Use one or all three.
-3. **Pair your iPhone or iPad.** Install RemoteCat from the App Store and scan the QR code shown on your Mac. On the same Wi-Fi or over Tailscale, your phone connects to your Mac directly. With Pro, you can also connect over 5G or any network through the encrypted relay.
+2. **Sign in to your AI tools.** In RemoteCat's Settings, sign in to Codex, Claude Code, or Antigravity, or to all three. RemoteCat uses your own subscriptions or API keys.
+3. **Pair your iPhone or iPad.** Install RemoteCat from the App Store and scan the QR code on your Mac (**Pair iPhone**).
+   - **Same Wi-Fi or Tailscale:** your phone connects to your Mac directly. This is **free** and needs no account.
+   - **5G or any other network:** sign in to the same RemoteCat Account on both devices to use the encrypted **Cloud Relay**. This part is **Pro**.
+
+The [setup guide](https://remotecat.app/docs?utm_source=github&utm_medium=referral&utm_campaign=remotecat_repo) walks through each step.
 
 ## What you can do
 
@@ -49,7 +58,11 @@
 </p>
 
 - **See and control your Mac from your phone.** Show your whole Mac screen or one app window right inside the chat. Tap, scroll, and type on it, inline or full screen.
-- **Let an AI agent use your Mac (Computer Use).** Ask the agent to open apps, click through the UI, or check a build. You watch every step live. Sensitive actions wait for your approval (Ask mode).
+- **Approve Claude Code and Codex requests from your iPhone.** When an agent waits for permission, its chat shows an orange raised hand. Read the summary and tap **Allow** or **Decline**. Your answer clears the card on both devices.
+  - Works for local projects created in RemoteCat on your Mac with **Approvals** set to **Ask Before Approval**. The default, Full Auto, shows no cards.
+  - Your Mac must stay on, awake, and online.
+  - Free over Wi-Fi or Tailscale; away from home it needs Cloud Relay (Pro).
+- **Let an AI agent use your Mac (Computer Use).** Ask the agent to open apps, click through the UI, or check a build. You watch every step live. With **Ask Before Approval**, every click or keystroke waits for your Approve / Decline on Mac or iPhone.
 - **Use the AI plans you already pay for.** RemoteCat runs the official Codex, Claude Code, and Antigravity CLIs on your Mac. It adds no token markup and needs no third-party API keys. You can see how much of your 5-hour and 7-day quota is left, including in a Home Screen widget.
 - **Build a team of AI agents.** Coordinator Bots are AI teammates with a lasting role. They split work across parallel workers, choose a model for each task, run on a schedule (Routines), and report back.
 - **Reach every machine you use.** Add other Macs as RemoteCat Nodes. Reach Linux servers through your Mac's existing SSH setup, with nothing to install on the server.
@@ -72,12 +85,14 @@ RemoteCat is free to download on Mac, iPhone, and iPad. Pro is a **one-time purc
 | | **Free** | **Pro** |
 |---|---|---|
 | Local Mac projects | 1 AI CLI (Codex, Claude Code, *or* Antigravity) | Codex, Claude Code **and** Antigravity side by side, multiple accounts, Home Screen quota widget |
-| iPhone / iPad connection | Same Wi-Fi and Tailscale (direct) | Also over 5G or any network (encrypted relay) |
-| See and control your Mac screen | On local Wi-Fi | Over any connection |
+| iPhone / iPad connection | **Direct over the same Wi-Fi or Tailscale.** No RemoteCat Account needed | Adds the encrypted **Cloud Relay** for 5G and any network |
+| Approve Claude Code / Codex requests on iPhone | ✓ over Wi-Fi or Tailscale | ✓ also away from home, through Cloud Relay |
+| See and control your Mac screen | ✓ on local Wi-Fi | ✓ also through Cloud Relay |
+| File transfer between iPhone, iPad, and Mac | Up to 2 GB, direct over Wi-Fi or Tailscale | Adds up to 500 MB over 5G (encrypted cloud delivery) |
 | Local `0600` Mac Vault | ✓ | ✓ |
 | Coordinator Bots, Routines, parallel workers | — | ✓ |
-| Computer Use and Deck tools | — | ✓ |
-| Other Macs and Linux SSH servers | — | Unlimited |
+| Computer Use (AI controls Mac apps) and Deck tools | — | ✓ |
+| Remote Mac Nodes and Linux SSH servers | — | Unlimited |
 | Shared Skills and MCP for all CLIs | — | ✓ |
 
 See the current price on the [pricing page](https://remotecat.app/pricing?utm_source=github&utm_medium=referral&utm_campaign=remotecat_repo).
@@ -96,7 +111,8 @@ See the [privacy policy](https://remotecat.app/privacy) and [terms](https://remo
 - **Mac:** macOS 13.5 (Ventura) or later, Apple silicon or Intel (Universal app).
 - **iPhone / iPad:** iOS 17 or iPadOS 17 or later.
 - **AI tools:** at least one official CLI installed and signed in on your Mac: OpenAI Codex, Anthropic Claude Code, or Google Antigravity. You use your own plan.
-- **Optional:** Tailscale, for direct connections when you are away from home (free tier). SSH access to any Linux servers you want to add.
+- **Away from home:** Tailscale, for a free direct connection, or RemoteCat Pro for Cloud Relay.
+- **Optional:** SSH access to Linux servers you want to add (Pro).
 
 ## Formerly Chord: updates keep working
 
