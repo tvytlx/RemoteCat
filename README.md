@@ -1,115 +1,118 @@
-# Chord
+<p align="center">
+  <img src="assets/remotecat-icon.png" width="128" height="128" alt="RemoteCat app icon">
+</p>
+
+<h1 align="center">RemoteCat <sub>(formerly Chord)</sub></h1>
 
 <p align="center">
-  <img src="icon_256x256.png" width="128" height="128" alt="Chord App Icon">
+  <strong>Use your Mac and your AI coding agents from your iPhone or iPad.</strong><br>
+  Codex, Claude Code, and Antigravity on the plans you already pay for. Watch and control your Mac screen, and reach your Linux servers and other Macs, all from one native app.
 </p>
 
 <p align="center">
-  <strong>A native macOS &amp; iOS AI workspace for controlling your Mac, Linux servers, and remote Macs — anywhere, with zero server-side install.</strong>
+  <a href="https://github.com/tvytlx/chord-releases/releases/latest"><img src="https://img.shields.io/github/v/release/tvytlx/chord-releases?label=Download%20for%20macOS&logo=apple&logoColor=white&color=0A84FF&style=for-the-badge" alt="Download for macOS (latest release)"></a>
+  <a href="https://apps.apple.com/app/apple-store/id6843275921?pt=125715166&ct=github_repo&mt=8"><img src="https://img.shields.io/badge/App%20Store-iPhone%20%26%20iPad-000000?logo=appstore&logoColor=white&style=for-the-badge" alt="Download on the App Store for iPhone and iPad"></a>
+  <a href="https://remotecat.app/?utm_source=github&utm_medium=referral&utm_campaign=remotecat_repo"><img src="https://img.shields.io/badge/Website-remotecat.app-161618?style=for-the-badge" alt="Official website remotecat.app"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/tvytlx/chord-releases/releases/latest">
-    <img src="https://img.shields.io/badge/Download-macOS%20Latest-0A84FF?style=for-the-badge&logo=apple&logoColor=white" alt="Download Latest Release">
-  </a>
-  <a href="https://chord.yez.llc">
-    <img src="https://img.shields.io/badge/Website-chord.yez.llc-161618?style=for-the-badge" alt="Website">
-  </a>
-  <a href="https://github.com/tvytlx/chord-releases/issues">
-    <img src="https://img.shields.io/badge/Issues-Report%20Bug-2EA043?style=for-the-badge" alt="Issues">
-  </a>
+  <b>Free to download</b> · Free tier + one-time Pro upgrade · macOS 13.5+ · iOS / iPadOS 17+
 </p>
 
----
-
-**Chord** turns your Mac into a fast, native SwiftUI hub that orchestrates multiple AI coding agents (**OpenAI Codex**, **Anthropic Claude Code**, and **Antigravity**) across **This Mac** and all of your **Linux servers, Mac minis, and other Macs** — and lets you monitor, chat, and approve actions remotely from **Chord for iPhone** over direct Wi-Fi, Tailscale, or zero-trust end-to-end encrypted relay.
-
-## Install (macOS)
-
-**[⬇️ Download the latest release (`Chord-x.x.x.dmg`)](https://github.com/tvytlx/chord-releases/releases/latest)**
-
-1. Download `Chord-x.x.x.dmg` from the latest release (Universal binary: Apple Silicon & Intel).
-2. Open the DMG and drag **Chord.app** into your **Applications** folder.
-3. Launch **Chord** — it automatically detects your installed official CLIs and guides you through connecting your AI accounts, SSH servers, and iPhone.
-
-### Requirements
-
-- **macOS 13.5 (Ventura) or later**
-- At least one official local AI CLI installed on your Mac (BYO subscription or API key):
-  - **OpenAI Codex CLI** — `brew install --cask codex` or `npm i -g @openai/codex`
-  - **Anthropic Claude Code** — `curl -fsSL https://claude.ai/install.sh | bash`
-  - **Antigravity CLI** (`agy`) — official Antigravity CLI with ACP support
-
----
-
-## How Chord Works
-
-```mermaid
-flowchart LR
-    Phone["iPhone · Chord iOS"]
-    Link["LAN · Tailscale P2P · E2EE Blind Relay"]
-    Mac["Your Mac · Chord Hub\nCodex · Claude Code · Antigravity"]
-    Linux["Linux Servers\n(SSH · Zero Install)"]
-    Mini["Mac mini\n(SSH · Zero Install)"]
-    Other["Other Macs\n(SSH · Zero Install)"]
-
-    Phone <-->|"CryptoKit E2EE"| Link
-    Link <-->|"CryptoKit E2EE"| Mac
-    Mac <-->|"OpenSSH Multiplexed"| Linux
-    Mac <-->|"OpenSSH Multiplexed"| Mini
-    Mac <-->|"OpenSSH Multiplexed"| Other
-```
-
----
-
-## Features
-
-### Multi-Provider AI Workspace (Official CLIs Only)
-- **OpenAI Codex** (`codex app-server`), **Anthropic Claude Code** (`claude` stream-json), and **Antigravity** (`agy acp`) in one unified native workspace.
-- **Account-safe by design**: communicates strictly with official, unmodified local CLIs over stdio protocols — never spoofs OAuth HTTP requests or scrapes cookies.
-- **Multi-account isolation**: supports isolated `CODEX_HOME` and `CLAUDE_CONFIG_DIR` profiles per account.
-- **Live quota tracking**: real-time remaining allowance visibility across providers, including dual **5-hour + 7-day** subscription windows for Codex and Claude Code.
-
-### Agentless Remote Server & Multi-Mac Control
-- Manage Linux servers, Mac minis, and other Macs with **zero daemon or agent installed on remote machines**.
-- Uses macOS's native OpenSSH with `ControlMaster` connection multiplexing, SSH Agent / private key files, macOS Keychain passwords, and one-click `~/.ssh/config` import.
-- Interactive remote folder browser when pinning projects to remote servers.
-- Built-in local MCP SSH bridge brings remote command execution and file tools cleanly to Codex, Claude Code, and Antigravity alike.
-
-### Native iOS Companion & Zero-Trust E2EE Sync
-- Control your Mac hub and server fleet from **iPhone** over **LAN (Bonjour)**, **Tailscale peer-to-peer** (zero cloud traffic), or **End-to-End Encrypted Cloud Relay** on any Wi-Fi or 5G network.
-- Every frame between iPhone and Mac is encrypted on-device using Apple CryptoKit (**Ed25519** key pinning + **X25519** forward secrecy + **ChaCha20-Poly1305** AEAD).
-- Approve or decline shell commands and file edits directly from your Mac or iPhone with per-session **Ask** and **Auto** execution policies.
-
-### Native macOS Craft & Auto Updates
-- Built in Swift & SwiftUI with `⌘K` Quick Jump palette, real-time Markdown & tool activity cards, menu bar access, and per-project multi-session history.
-- Signed and **Apple Notarized** with `Developer ID Application`, plus cryptographically verified **Sparkle EdDSA** automatic updates.
-
----
-
-## Security, Trust & Privacy
-
-- **Apple Developer ID Signed & Notarized** — verified by Apple Gatekeeper for safe distribution outside the Mac App Store.
-- **Sparkle EdDSA Signed Updates** — every automatic update is cryptographically signed and tamper-evident.
-- **Local-First & Zero-Trust** — chat history, projects, SSH keys, and AI credentials stay strictly on your Mac (`~/Library/Application Support/Chord/` and Apple Keychain). Our optional Cloud Relay routes only opaque ciphertext in memory and stores zero message contents.
-
-Read the full [Privacy Policy](https://chord.yez.llc/privacy) and [Support Guide](https://chord.yez.llc/support).
-
----
-
-## FAQ
-
-### Does Chord require installing anything on my Linux servers or remote Macs?
-**No.** Chord connects over standard OpenSSH from your Mac hub. Remote targets only need normal SSH access.
-
-### Are my AI subscriptions safe to use with Chord?
-**Yes.** Chord exclusively invokes your locally installed official CLIs (`codex`, `claude`, `agy`) over their official protocols without modifying binaries or spoofing OAuth requests.
-
-### How do I report a bug or request a feature?
-Open an issue in [GitHub Issues](https://github.com/tvytlx/chord-releases/issues) or visit [chord.yez.llc/support](https://chord.yez.llc/support).
-
----
+> [!NOTE]
+> This is the **official release repository for RemoteCat**, made by Yez, LLC. RemoteCat is **closed-source**. This repo holds the signed, notarized macOS builds and the auto-update feed. It does not contain source code.
 
 <p align="center">
-  Built by <a href="https://yez.llc">Yez LLC</a> · <a href="https://chord.yez.llc">chord.yez.llc</a>
+  <img src="assets/remotecat-overview.png" alt="RemoteCat: your Mac, servers and AI agents in your pocket. Works with Codex, Claude Code and Antigravity." width="820">
 </p>
+
+## Download
+
+| Platform | Get it | Notes |
+|---|---|---|
+| **macOS** 13.5+ (Apple silicon & Intel) | **[Latest release →](https://github.com/tvytlx/chord-releases/releases/latest)** | Download `RemoteCat-x.y.z.dmg` from **Assets** |
+| **iPhone & iPad** (iOS / iPadOS 17+) | **[App Store →](https://apps.apple.com/app/apple-store/id6843275921?pt=125715166&ct=github_repo&mt=8)** | Free download. Pairs with RemoteCat on your Mac |
+| Everything else | **[remotecat.app →](https://remotecat.app/?utm_source=github&utm_medium=referral&utm_campaign=remotecat_repo)** | Docs, pricing, changelog, support |
+
+**Install on Mac:** open the `.dmg` and drag **RemoteCat** into **Applications**. The app is signed and notarized by Apple. After that it updates itself.
+
+## How it works
+
+1. **Start RemoteCat on your Mac.** Your Mac becomes your personal hub. Projects, sessions, and keys stay on it.
+2. **Connect your AI tools.** RemoteCat finds your installed Codex, Claude Code, and Antigravity CLIs and uses your own sign-ins. Use one or all three.
+3. **Pair your iPhone or iPad.** Install RemoteCat from the App Store and scan the QR code shown on your Mac. On the same Wi-Fi or over Tailscale, your phone connects to your Mac directly. With Pro, you can also connect over 5G or any network through the encrypted relay.
+
+## What you can do
+
+<p align="center">
+  <img src="assets/remotecat-mac.png" alt="RemoteCat on macOS: an AI session using Computer Use to run and verify an Xcode test suite" width="820">
+</p>
+
+- **See and control your Mac from your phone.** Show your whole Mac screen or one app window right inside the chat. Tap, scroll, and type on it, inline or full screen.
+- **Let an AI agent use your Mac (Computer Use).** Ask the agent to open apps, click through the UI, or check a build. You watch every step live. Sensitive actions wait for your approval (Ask mode).
+- **Use the AI plans you already pay for.** RemoteCat runs the official Codex, Claude Code, and Antigravity CLIs on your Mac. It adds no token markup and needs no third-party API keys. You can see how much of your 5-hour and 7-day quota is left, including in a Home Screen widget.
+- **Build a team of AI agents.** Coordinator Bots are AI teammates with a lasting role. They split work across parallel workers, choose a model for each task, run on a schedule (Routines), and report back.
+- **Reach every machine you use.** Add other Macs as RemoteCat Nodes. Reach Linux servers through your Mac's existing SSH setup, with nothing to install on the server.
+- **Keep secrets out of chat.** You enter API keys into a local Mac Vault, outside the conversation. They are stored in an owner-only (`0600`) file on your Mac.
+- **Open your own tools in Deck.** Ask an agent to build a small tool, such as a review queue, a gallery, or a dashboard. It stays on your Mac and opens in RemoteCat's Deck.
+- **Set up Skills and MCP servers once.** Configure them on your Mac and use them from all three CLIs.
+
+<p align="center">
+  <img src="assets/remotecat-iphone-live-control.png" alt="iPhone: live Mac screen inside a chat while the agent opens a file in Preview" width="250">
+  &nbsp;
+  <img src="assets/remotecat-iphone-agent-workers.png" alt="iPhone: a coordinator splits one request across three parallel workers" width="250">
+  &nbsp;
+  <img src="assets/remotecat-ipad-servers.png" alt="iPad: Servers view with the primary Mac, two Mac nodes and two SSH Linux servers" width="250">
+</p>
+
+## Free and Pro
+
+RemoteCat is free to download on Mac, iPhone, and iPad. Pro is a **one-time purchase, not a subscription**. One license unlocks your Macs, iPhone, and iPad when you sign in with the same RemoteCat Account. You can buy it on the website or in the iOS app. AI model usage is not included: RemoteCat uses your own Codex / Claude Code / Antigravity plans.
+
+| | **Free** | **Pro** |
+|---|---|---|
+| Local Mac projects | 1 AI CLI (Codex, Claude Code, *or* Antigravity) | Codex, Claude Code **and** Antigravity side by side, multiple accounts, Home Screen quota widget |
+| iPhone / iPad connection | Same Wi-Fi and Tailscale (direct) | Also over 5G or any network (encrypted relay) |
+| See and control your Mac screen | On local Wi-Fi | Over any connection |
+| Local `0600` Mac Vault | ✓ | ✓ |
+| Coordinator Bots, Routines, parallel workers | — | ✓ |
+| Computer Use and Deck tools | — | ✓ |
+| Other Macs and Linux SSH servers | — | Unlimited |
+| Shared Skills and MCP for all CLIs | — | ✓ |
+
+See the current price on the [pricing page](https://remotecat.app/pricing?utm_source=github&utm_medium=referral&utm_campaign=remotecat_repo).
+
+## Privacy and security
+
+- **Direct when possible.** On your Wi-Fi or Tailscale, your iPhone or iPad talks to your Mac directly, and no data goes through RemoteCat servers.
+- **End-to-end encrypted relay (Pro).** Devices pin each other's Ed25519 keys when you scan the QR code. Each message is encrypted on the device with Apple CryptoKit (X25519 and ChaCha20-Poly1305). The relay only passes encrypted data along and keeps no chat history.
+- **Your AI accounts stay on your Mac.** RemoteCat uses the official CLIs you have installed, with your own sign-ins.
+- **Signed builds.** The macOS app is notarized by Apple. Updates are signed with Sparkle EdDSA and checked before they install.
+
+See the [privacy policy](https://remotecat.app/privacy) and [terms](https://remotecat.app/terms).
+
+## Requirements
+
+- **Mac:** macOS 13.5 (Ventura) or later, Apple silicon or Intel (Universal app).
+- **iPhone / iPad:** iOS 17 or iPadOS 17 or later.
+- **AI tools:** at least one official CLI installed and signed in on your Mac: OpenAI Codex, Anthropic Claude Code, or Google Antigravity. You use your own plan.
+- **Optional:** Tailscale, for direct connections when you are away from home (free tier). SSH access to any Linux servers you want to add.
+
+## Formerly Chord: updates keep working
+
+RemoteCat used to be called **Chord**. This repository has always been its official release channel. Builds up to 1.7.8 are named `Chord-x.y.z`, and builds from 1.8.0 on are named `RemoteCat-x.y.z`.
+
+- **You don't need to do anything.** Installed copies of Chord and RemoteCat keep finding updates through their built-in update feed, which is published here.
+- **Old downloads stay available.** Earlier `Chord-x.y.z.dmg` builds remain under [Releases](https://github.com/tvytlx/chord-releases/releases).
+- **Only official builds are here.** Every release is signed and notarized. Download RemoteCat from this page, the App Store, or [remotecat.app](https://remotecat.app/?utm_source=github&utm_medium=referral&utm_campaign=remotecat_repo).
+
+## Help and feedback
+
+- **Docs:** [remotecat.app/docs](https://remotecat.app/docs?utm_source=github&utm_medium=referral&utm_campaign=remotecat_repo)
+- **What's new:** [remotecat.app/changelog](https://remotecat.app/changelog?utm_source=github&utm_medium=referral&utm_campaign=remotecat_repo) and [Releases](https://github.com/tvytlx/chord-releases/releases)
+- **Report a bug:** [open an issue](https://github.com/tvytlx/chord-releases/issues). The website's "Report Bug" link opens the same list.
+- **Account, billing, or anything else:** [remotecat.app/support](https://remotecat.app/support?utm_source=github&utm_medium=referral&utm_campaign=remotecat_repo)
+
+---
+
+<sub>© 2026 Yez, LLC. All rights reserved. RemoteCat is proprietary software, and use is subject to the <a href="https://remotecat.app/terms">Terms of Use</a>. Codex, Claude Code, and Antigravity are trademarks of their respective owners. RemoteCat is not affiliated with OpenAI, Anthropic, or Google.</sub>
