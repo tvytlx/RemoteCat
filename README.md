@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/tvytlx/chord-releases/releases/latest"><img src="https://img.shields.io/github/v/release/tvytlx/chord-releases?label=Download%20for%20macOS&logo=apple&logoColor=white&color=0A84FF&style=for-the-badge" alt="Download for macOS (latest release)"></a>
+  <a href="https://github.com/tvytlx/RemoteCat/releases/latest"><img src="https://img.shields.io/github/v/release/tvytlx/RemoteCat?label=Download%20for%20macOS&logo=apple&logoColor=white&color=0A84FF&style=for-the-badge" alt="Download for macOS (latest release)"></a>
   <a href="https://apps.apple.com/app/apple-store/id6843275921?pt=125715166&ct=github_repo&mt=8"><img src="https://img.shields.io/badge/App%20Store-iPhone%20%26%20iPad-000000?logo=appstore&logoColor=white&style=for-the-badge" alt="Download on the App Store for iPhone and iPad"></a>
   <a href="https://remotecat.app/?utm_source=github&utm_medium=referral&utm_campaign=remotecat_repo"><img src="https://img.shields.io/badge/Website-remotecat.app-161618?style=for-the-badge" alt="Official website remotecat.app"></a>
 </p>
@@ -34,7 +34,7 @@
 
 | Platform | Get it | Notes |
 |---|---|---|
-| **macOS** 13.5+ (Apple silicon & Intel) | **[Latest release →](https://github.com/tvytlx/chord-releases/releases/latest)** | Download `RemoteCat-x.y.z.dmg` from **Assets** |
+| **macOS** 13.5+ (Apple silicon & Intel) | **[Latest release →](https://github.com/tvytlx/RemoteCat/releases/latest)** | Download `RemoteCat-x.y.z.dmg` from **Assets** |
 | **iPhone & iPad** (iOS / iPadOS 17+) | **[App Store →](https://apps.apple.com/app/apple-store/id6843275921?pt=125715166&ct=github_repo&mt=8)** | Free download. Pairs with RemoteCat on your Mac |
 | First-time setup | **[Setup guide →](https://remotecat.app/docs?utm_source=github&utm_medium=referral&utm_campaign=remotecat_repo)** | Install, sign in to your AI tools, pair your iPhone, approve requests |
 | Everything else | **[remotecat.app →](https://remotecat.app/?utm_source=github&utm_medium=referral&utm_campaign=remotecat_repo)** | Pricing, changelog, support |
@@ -69,6 +69,9 @@ The [setup guide](https://remotecat.app/docs?utm_source=github&utm_medium=referr
 - **Keep secrets out of chat.** You enter API keys into a local Mac Vault, outside the conversation. They are stored in an owner-only (`0600`) file on your Mac.
 - **Open your own tools in Deck.** Ask an agent to build a small tool, such as a review queue, a gallery, or a dashboard. It stays on your Mac and opens in RemoteCat's Deck.
 - **Set up Skills and MCP servers once.** Configure them on your Mac and use them from all three CLIs.
+
+> [!NOTE]
+> Live Mac screen viewing and control, Deck, and interactive sign-in/secret cards on iPhone and iPad require **RemoteCat 1.4.0 or later** on your mobile device. (Basic chat and standard permission approvals continue to work with RemoteCat 1.3.0.)
 
 <p align="center">
   <img src="assets/remotecat-iphone-live-control.png" alt="iPhone: live Mac screen inside a chat while the agent opens a file in Preview" width="250">
@@ -109,24 +112,24 @@ See the [privacy policy](https://remotecat.app/privacy) and [terms](https://remo
 ## Requirements
 
 - **Mac:** macOS 13.5 (Ventura) or later, Apple silicon or Intel (Universal app).
-- **iPhone / iPad:** iOS 17 or iPadOS 17 or later.
+- **iPhone / iPad:** iOS 17 or iPadOS 17 or later. Live Mac screen viewing and control, Deck, and interactive sign-in/secret cards require RemoteCat 1.4.0 or later on your mobile device (basic chat and standard permission approvals continue to work with RemoteCat 1.3.0).
 - **AI tools:** at least one official CLI installed and signed in on your Mac: OpenAI Codex, Anthropic Claude Code, or Google Antigravity. You use your own plan.
 - **Away from home:** Tailscale, for a free direct connection, or RemoteCat Pro for Cloud Relay.
 - **Optional:** SSH access to Linux servers you want to add (Pro).
 
-## Formerly Chord: updates keep working
+## Formerly Chord & repository rename
 
-RemoteCat used to be called **Chord**. This repository has always been its official release channel. Builds up to 1.7.8 are named `Chord-x.y.z`, and builds from 1.8.0 on are named `RemoteCat-x.y.z`.
+RemoteCat used to be called **Chord**, and this repository was previously named **`tvytlx/chord-releases`** before being renamed in place to **`tvytlx/RemoteCat`**. Builds up to 1.7.8 are named `Chord-x.y.z`, and builds from 1.8.0 on are named `RemoteCat-x.y.z`.
 
-- **You don't need to do anything.** Installed copies of Chord and RemoteCat keep finding updates through their built-in update feed, which is published here.
-- **Old downloads stay available.** Earlier `Chord-x.y.z.dmg` builds remain under [Releases](https://github.com/tvytlx/chord-releases/releases).
+- **You don't need to do anything.** GitHub redirects the old address seamlessly. Installed copies of Chord and RemoteCat keep finding updates through their built-in update feed.
+- **Old links and downloads stay available.** Earlier `Chord-x.y.z.dmg` builds and links to `github.com/tvytlx/chord-releases/...` continue to redirect here under [Releases](https://github.com/tvytlx/RemoteCat/releases).
 - **Only official builds are here.** Every release is signed and notarized. Download RemoteCat from this page, the App Store, or [remotecat.app](https://remotecat.app/?utm_source=github&utm_medium=referral&utm_campaign=remotecat_repo).
 
 ## Help and feedback
 
 - **Docs:** [remotecat.app/docs](https://remotecat.app/docs?utm_source=github&utm_medium=referral&utm_campaign=remotecat_repo)
-- **What's new:** [remotecat.app/changelog](https://remotecat.app/changelog?utm_source=github&utm_medium=referral&utm_campaign=remotecat_repo) and [Releases](https://github.com/tvytlx/chord-releases/releases)
-- **Report a bug:** [open an issue](https://github.com/tvytlx/chord-releases/issues). The website's "Report Bug" link opens the same list.
+- **What's new:** [remotecat.app/changelog](https://remotecat.app/changelog?utm_source=github&utm_medium=referral&utm_campaign=remotecat_repo) and [Releases](https://github.com/tvytlx/RemoteCat/releases)
+- **Report a bug:** [open an issue](https://github.com/tvytlx/RemoteCat/issues). The website's "Report Bug" link opens the same list.
 - **Account, billing, or anything else:** [remotecat.app/support](https://remotecat.app/support?utm_source=github&utm_medium=referral&utm_campaign=remotecat_repo)
 
 ---
